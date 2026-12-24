@@ -9,6 +9,9 @@ A single link for Antimicrobial Stewardship Program (ASP) resources at Houston M
 - `index.html`, `site-files/` - the built main site. These are replaced by each "Publish site" update.
 - `spectrum/index.html` - redirects `/spectrum/` to the Antibacterial Spectrum table, maintained in [abx-spectrum](https://github.com/shemtsai/abx-spectrum).
 
+- `additions/abx-arcade.css` - ABX Arcade panel on the Games page.
+- `.github/workflows/keep-additions.yml` - restores local additions after a publish.
+
 The Clinical Apps entry and icon for the spectrum table were added to the built files, so they also need to be added to the main site's source to survive the next publish.
 
 Every push to `main` deploys to Vercel.
