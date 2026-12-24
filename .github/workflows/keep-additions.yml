@@ -1,0 +1,55 @@
+# Puts the Antibacterial Spectrum entry and the analytics tag back if a site publish removes them.
+name: Keep local additions
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: keep-additions
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore entry, icon and analytics
+        run: |
+          python3 - <<'PY'
+          import glob, re
+
+          def read(p): return open(p, encoding='utf-8').read()
+          def write(p, s): open(p, 'w', encoding='utf-8').write(s)
+
+          html = read('index.html')
+          if '/_vercel/insights/script.js' not in html:
+              tag = ('  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n'
+                     '  <script defer src="/_vercel/insights/script.js"></script>\n')
+              assert '</head>' in html, 'no </head> in index.html'
+              write('index.html', html.replace('</head>', tag + '</head>', 1))
+
+          path = re.search(r'src="/(site-files/index-[^"]+\.js)"', html).group(1)
+          js = read(path)
+          if 'name:"Antibacterial Spectrum"' not in js:
+              card = ('{name:"Antibacterial Spectrum",mark:"spectrum",short:"Spectrum of activity by organism and drug",'
+                      'about:"Shows expected antibacterial activity across organisms and drugs, with notes, sources and a US label check.",'
+                      'parts:[["You enter","The organisms or drugs you want to compare"],["You get","Drugs that cover them, or how their spectra differ"]],'
+                      'link:"https://shemtsai.github.io/abx-spectrum/"}')
+              last = 'link:"https://jojohuhu-git.github.io/CrossRxBL/"}'
+              icon = re.search(r'joystick:([\w$]+)\.jsxs\(\1\.Fragment', js)
+              assert js.count(last) == 1 and icon, 'site layout changed: add the entry by hand'
+              x = icon.group(1)
+              def cells(points): return ''.join(f'M{a} {b}h10v10H{a}z' for a, b in points)
+              tinted = cells([(7, 7), (19, 7), (19, 19), (31, 31), (7, 31)])
+              grid = cells([(a, b) for b in (7, 19, 31) for a in (7, 19, 31)])
+              mark = (f'spectrum:{x}.jsxs({x}.Fragment,{{children:[{x}.jsx("path",{{className:"tint",d:"{tinted}"}}),'
+                      f'{x}.jsx("path",{{d:"{grid}"}})]}}),')
+              js = js[:icon.start()] + mark + js[icon.start():]
+              write(path, js.replace(last, last + ',' + card))
+          PY
+          node --check site-files/index-*.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html site-files
+          git diff --cached --quiet || { git commit -m "Restore spectrum entry and analytics"; git push; }
