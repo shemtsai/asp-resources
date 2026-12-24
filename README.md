@@ -2,7 +2,7 @@
 
 A single link for Antimicrobial Stewardship Program (ASP) resources at Houston Methodist — guidance documents, dosing references, protocols, and tools, all in one place.
 
-**Live site:** https://asp-resources.vercel.app
+**Live site:** https://www.asp-resources.com
 
 ## What's here
 

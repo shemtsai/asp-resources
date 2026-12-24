@@ -35,6 +35,13 @@ jobs:
               assert css in html, 'no </head> in index.html'
               write('index.html', html)
 
+          seo = ('  <meta name="description" content="Practical resources for infectious diseases and antimicrobial stewardship.">\n'
+                 '  <link rel="canonical" href="https://www.asp-resources.com/">\n')
+          if 'rel="canonical"' not in html:
+              html = read('index.html').replace('</head>', seo + '</head>', 1)
+              assert 'rel="canonical"' in html, 'no </head> in index.html'
+              write('index.html', html)
+
           path = re.search(r'src="/(site-files/index-[^"]+\.js)"', html).group(1)
           js = read(path)
           if 'name:"Antibacterial Spectrum"' not in js:
