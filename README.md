@@ -7,7 +7,7 @@ A single link for Antimicrobial Stewardship Program (ASP) resources at Houston M
 ## What's here
 
 - `index.html`, `site-files/` - the built main site. These are replaced by each "Publish site" update.
-- `spectrum/index.html` - Antibacterial Spectrum of Activity table (v1.6), served at `/spectrum/`.
+- `spectrum/index.html` - redirects `/spectrum/` to the Antibacterial Spectrum table, maintained in [abx-spectrum](https://github.com/shemtsai/abx-spectrum).
 
 The Clinical Apps entry and icon for the spectrum table were added to the built files, so they also need to be added to the main site's source to survive the next publish.
 
