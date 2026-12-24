@@ -1,0 +1,1 @@
+{ "rewrites": [{ "source": "/fda-gov/:path*", "destination": "https://www.fda.gov/:path*" }] }
