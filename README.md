@@ -4,23 +4,14 @@ A single link for Antimicrobial Stewardship Program (ASP) resources at Houston M
 
 **Live site:** https://asp-resources.vercel.app
 
-## Status
+## What's here
 
-Repository set up and connected to Vercel. Resource files are coming soon.
+- `index.html`, `site-files/` - the built main site. These are replaced by each "Publish site" update.
+- `spectrum/index.html` - Antibacterial Spectrum of Activity table (v1.6), served at `/spectrum/`.
 
-## How it works
+The Clinical Apps entry and icon for the spectrum table were added to the built files, so they also need to be added to the main site's source to survive the next publish.
 
-- Every push to `main` deploys automatically to Vercel.
-- `index.html` is the landing page; resources (PDFs, guidance docs, links) will be added and listed there.
-
-## Planned structure
-
-```
-asp-resources/
-├── index.html      # landing page listing all resources
-├── README.md
-└── files/          # PDFs and documents (to come)
-```
+Every push to `main` deploys to Vercel.
 
 ## Maintainer
 
