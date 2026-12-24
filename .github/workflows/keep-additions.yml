@@ -55,10 +55,20 @@ jobs:
               write(path, js.replace(last, last + ',' + card))
           js = read(path)
           if 'name:"Antibiotic Awareness Week Arcade"' not in js:
-              card = ('{name:"Antibiotic Awareness Week Arcade",short:"12 quick stewardship games from Antibiotic Awareness Week",mark:"joystick",title:["Antibiotic Awareness","Week"],about:"Twelve short games on antibiotic use, resistance and diagnostic stewardship, made for Antibiotic Awareness Week 2026. Each one takes a few minutes and has a Normal and a Hard mode.",parts:[["Action games","Bug Blaster, Antibiotic Runner, Order Whack, Stewardship Catch and more"],["Case games","De-escalation Dash, Test or Rest, and Allergy Detective for penicillin allergy"],["Leaderboard","Medals for the top 3 scores in each game"]],link:"https://abx-awareness-week.vercel.app/"}')
+              card = ('{name:"Antibiotic Awareness Week Arcade",short:"12 quick stewardship games from Antibiotic Awareness Week",mark:"aaw",title:["Antibiotic Awareness","Week"],about:"Twelve short games on antibiotic use, resistance and diagnostic stewardship, made for Antibiotic Awareness Week 2026. Each one takes a few minutes and has a Normal and a Hard mode.",parts:[["Action games","Bug Blaster, Antibiotic Runner, Order Whack, Stewardship Catch and more"],["Case games","De-escalation Dash, Test or Rest, and Allergy Detective for penicillin allergy"],["Leaderboard","Medals for the top 3 scores in each game"]],link:"https://abx-awareness-week.vercel.app/"}')
               last = 'link:"https://abxarcade.com/arcade"}'
               assert js.count(last) == 1, 'site layout changed: add the Antibiotic Awareness Week Arcade entry by hand'
               write(path, js.replace(last, last + ',' + card))
+          js = read(path)
+          if not re.search(r'[,{]aaw:[\w$]+\.jsxs\(', js):
+              icon = re.search(r'joystick:([\w$]+)\.jsxs\(\1\.Fragment', js)
+              assert icon, 'site layout changed: add the awareness week icon by hand'
+              x = icon.group(1)
+              def dot(cx, cy, r, extra=''): return f'{x}.jsx("circle",{{{extra}cx:"{cx}",cy:"{cy}",r:"{r}"}})'
+              discs = [(17, 18), (31, 18), (24, 31)]
+              parts = [dot(24, 24, 19, 'className:"tint",'), dot(24, 24, 19)] + [dot(a, b, 4, 'className:"solid",') for a, b in discs] + [dot(a, b, 4) for a, b in discs]
+              mark = f'aaw:{x}.jsxs({x}.Fragment,{{children:[' + ','.join(parts) + ']}),'
+              write(path, js[:icon.start()] + mark + js[icon.start():])
           js = read(path)
           credit = ' Created by Shem Tsai on a separate website.'
           if credit in js:
